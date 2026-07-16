@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>New Tab</title>
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+  <!-- Background wallpaper layer -->
+  <div id="wallpaper"></div>
+
+  <!-- Main content -->
+  <main id="app" class="app">
+
+    <!-- Clock + Date -->
+    <section class="hero">
+      <div id="clock" class="clock">12:00</div>
+      <div id="date-display" class="date-display">Wednesday, July 16</div>
+    </section>
+
+    <!-- Search bar -->
+    <section class="search-section">
+      <form id="search-form" class="search-form" autocomplete="off">
+        <div class="search-bar">
+          <svg class="search-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+          </svg>
+          <input
+            type="text"
+            id="search-input"
+            class="search-input"
+            placeholder="Search the web"
+            spellcheck="false"
+          />
+          <div id="engine-badge" class="engine-badge" title="Change search engine">G</div>
+        </div>
+      </form>
+    </section>
+
+    <!-- Favorites -->
+    <section class="favorites-section">
+      <div id="favorites-grid" class="favorites-grid"></div>
+      <button id="add-btn" class="add-favorite-btn">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+          <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+        </svg>
+        <span>Add Favorite</span>
+      </button>
+    </section>
+
+  </main>
+
+  <!-- Settings button (bottom-right FAB) -->
+  <button id="settings-btn" class="settings-toggle" title="Settings" aria-label="Open settings">
+    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="3"/>
+      <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+    </svg>
+  </button>
+
+  <!-- Overlay (closes settings panel) -->
+  <div id="panel-overlay" class="panel-overlay hidden"></div>
+
+  <!-- Settings panel -->
+  <aside id="settings-panel" class="settings-panel" aria-hidden="true">
+    <div class="panel-header">
+      <h2 class="panel-title">Settings</h2>
+      <button id="settings-close" class="icon-btn" aria-label="Close settings">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+          <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="panel-body">
+      <!-- Wallpaper -->
+      <div class="setting-group">
+        <div class="setting-label">Wallpaper</div>
+        <div id="wallpaper-grid" class="wallpaper-grid"></div>
+        <label class="upload-label" for="wallpaper-upload">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <polyline points="16 16 12 12 8 16"/><line x1="12" y1="12" x2="12" y2="21"/>
+            <path d="M20.39 18.39A5 5 0 0 0 18 9h-1.26A8 8 0 1 0 3 16.3"/>
+          </svg>
+          Upload Image
+        </label>
+        <input type="file" id="wallpaper-upload" accept="image/*" class="hidden-file-input" />
+      </div>
+
+      <!-- Blur -->
+      <div class="setting-group">
+        <div class="setting-label">
+          Background Blur
+          <span class="setting-value"><span id="blur-value">20</span>%</span>
+        </div>
+        <input type="range" id="blur-slider" class="range-slider" min="0" max="100" value="20" />
+      </div>
+
+      <!-- Accent -->
+      <div class="setting-group">
+        <div class="setting-label">Accent Color</div>
+        <div id="accent-grid" class="accent-grid"></div>
+      </div>
+
+      <!-- Search engine -->
+      <div class="setting-group">
+        <div class="setting-label">Search Engine</div>
+        <div id="engine-grid" class="engine-picker"></div>
+      </div>
+
+      <!-- Data -->
+      <div class="setting-group">
+        <div class="setting-label">Data</div>
+        <div class="data-row">
+          <button id="export-btn" class="action-btn">Export</button>
+          <button id="import-btn" class="action-btn">Import</button>
+          <input type="file" id="import-input" accept=".json" class="hidden-file-input" />
+        </div>
+        <button id="reset-btn" class="action-btn action-btn-danger">Reset Everything</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Modal (Add/Rename favorite) -->
+  <div id="modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-backdrop"></div>
+    <div class="modal-box">
+      <div class="modal-header">
+        <h2 id="modal-title" class="modal-title">Add Favorite</h2>
+        <button id="modal-close" class="icon-btn" aria-label="Close">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+            <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div id="modal-url-field" class="field">
+          <label class="field-label" for="modal-url">URL</label>
+          <input type="url" id="modal-url" class="field-input" placeholder="https://example.com" autocomplete="off" />
+        </div>
+        <div class="field">
+          <label class="field-label" for="modal-name">Name</label>
+          <input type="text" id="modal-name" class="field-input" placeholder="My Website" autocomplete="off" />
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button id="modal-cancel" class="btn btn-secondary">Cancel</button>
+        <button id="modal-confirm" class="btn btn-primary">Add</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Context menu -->
+  <div id="context-menu" class="context-menu hidden" role="menu">
+    <button class="ctx-item" data-action="open">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+      Open
+    </button>
+    <button class="ctx-item" data-action="open-new">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+      Open in New Tab
+    </button>
+    <div class="ctx-divider"></div>
+    <button class="ctx-item" data-action="rename">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+      Rename
+    </button>
+    <button class="ctx-item ctx-danger" data-action="delete">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
+      Delete
+    </button>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
