@@ -1,0 +1,8 @@
+uploads = []
+generated = []
+
+[[outputs]]
+id = "nU8l3EmC8wLbxfzzQDudU"
+uri = "file://safari-home.zip"
+type = "unspecified"
+title = "safari-home.zip"
